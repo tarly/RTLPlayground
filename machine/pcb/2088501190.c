@@ -4,7 +4,9 @@
 __code const struct machine machine = {
 	MACHINE_COMMON_SETTING,
 	.mac_flash_offset = 0x1FC000,
-	.phy_mdi_reverse = PHY_MDI_REVERSE(0x3),
+	/* Ports 1/2 have their MDI pairs reversed, 3/4 do not: with the reset
+	 * default 0x0c no copper port links and the PHYs see no link partner. */
+	.mdi_cfg = MDI_CFG(MDI_SWAPPED, MDI_SWAPPED, MDI_STRAIGHT, MDI_STRAIGHT),
 	.n_sfp = 2,
 	.log_to_phys_port = {0, 0, 0, 6, 1, 2, 3, 4, 5},
 	.phys_to_log_port = {4, 5, 6, 7, 8, 3, 0, 0, 0},

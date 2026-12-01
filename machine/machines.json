@@ -90,6 +90,11 @@
     "pcb": "2G5F4_10G2_V1_01"
   },
   {
+    "machine": "HONGYAVISION_HYWS_SGT0204S_V1_04",
+    "friendly_name": "Hongyavision HYWS-SGT0204S",
+    "pcb": "2G5F4_10G2_V1_04"
+  },
+  {
     "machine": "HONGYAVISION_LG_SG5T1__WEB_",
     "friendly_name": "Hongyavision LG-SG5T1 (WEB)",
     "pcb": "PCB_SWTG024AS_A_V2_0_1_19650__1S1C"

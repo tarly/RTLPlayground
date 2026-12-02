@@ -72,9 +72,17 @@
 /* Not available GPIO */
 #define GPIO_NA                   0xFF
 
+/* Pin n of the machine's I2C GPIO expander: P0.x is n = x, P1.x is n = 8 + x */
+#define GPIO_EXP_BASE             0x40
+#define GPIO_EXP(n)               (GPIO_EXP_BASE + (n))
+
 void gpio_input_setup(uint8_t pin) __banked;
 void gpio_output_setup(uint8_t pin, __xdata bool initial_val) __banked;
 void gpio_output(uint8_t pin, __xdata bool initial_val) __banked;
+
+/* The machine's I2C GPIO expander; only valid when .gpio_exp.addr is set */
+void gpio_exp_setup(void) __banked;
+bool gpio_exp_test(uint8_t pin) __banked;
 
 /* Values for the mode argument of set_gpio_pull_updown() */
 #define GPIO_PULL_NONE 0
